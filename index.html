@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Royal Laundromat | Federal Heights, CO</title>
+<meta name="description" content="The Royal Laundromat in Federal Heights, Colorado. Clean clothes, fair prices, no fuss.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --royal:#1d3fb8; --royal-deep:#122a7d; --gold:#f2b632; --suds:#e9f1ff;
+  --bg:#ffffff; --text:#14213d; --muted:#4a5878; --card:#f3f7ff; --line:#cfdcf7;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1330; --text:#eaf0ff; --muted:#a9b7dc; --card:#131d46; --line:#27356b; --suds:#16224f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1330; --text:#eaf0ff; --muted:#a9b7dc; --card:#131d46; --line:#27356b; --suds:#16224f;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.6}
+h1,h2,h3{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.hero{background:var(--royal);color:#fff;overflow:hidden;position:relative}
+.hero-inner{max-width:1040px;margin:0 auto;padding:56px 24px 72px;display:grid;gap:40px;align-items:center;grid-template-columns:1.1fr .9fr}
+.crown{width:clamp(110px,18vw,170px);height:auto;display:block;margin-bottom:24px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.hero h1{font-size:clamp(3rem,9vw,6.25rem);font-weight:800;letter-spacing:-.03em}
+.hero h1 span{display:block;font-weight:500;font-size:.38em;letter-spacing:0;margin-top:14px;color:#cfdcff}
+.hero p{max-width:30em;color:#dbe5ff;margin:22px 0 28px}
+.btn{display:inline-block;background:var(--gold);color:#241a00;font-weight:500;text-decoration:none;padding:14px 24px;border-radius:999px;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+
+.washer{position:relative;width:min(100%,360px);aspect-ratio:1;margin-inline:auto;border-radius:36px;background:var(--royal-deep);border:3px solid rgba(255,255,255,.18);display:grid;place-items:center}
+.washer::before{content:"";position:absolute;top:18px;left:22px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:24px 0 0 rgba(255,255,255,.35),48px 0 0 rgba(255,255,255,.35)}
+.door{width:72%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fb2ff 0,#2f63e0 45%,#16339a 100%);border:12px solid #dbe5ff;overflow:hidden;position:relative;margin-top:22px}
+.water{position:absolute;left:-30%;width:160%;height:160%;top:42%;background:#e9f1ff;opacity:.9;border-radius:42%;animation:slosh 7s linear infinite}
+.water.b{top:50%;background:#bcd3ff;opacity:.8;animation-duration:11s;animation-direction:reverse}
+@keyframes slosh{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.water{animation:none}.btn{transition:none}}
+
+main{max-width:1040px;margin:0 auto;padding:0 24px}
+section{padding:72px 0 0}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em;margin-bottom:28px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.card h3{font-size:1.35rem;font-weight:800;margin-bottom:8px}
+.card p{margin:0;color:var(--muted)}
+.visit{background:var(--suds);border-radius:28px;padding:40px;display:grid;gap:24px;grid-template-columns:1fr auto;align-items:center}
+.visit p{margin:8px 0 0;color:var(--muted)}
+.btn.alt{background:var(--royal);color:#fff}
+footer{max-width:1040px;margin:0 auto;padding:64px 24px 40px;color:var(--muted);font-size:.95rem}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding-top:40px}
+  .washer{width:min(80%,300px)}
+  .visit{grid-template-columns:1fr;padding:28px}
+}
+html[data-lang="en"] .es{display:none}
+html[data-lang="es"] .en{display:none}
+.lang{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);right:16px;z-index:50;background:var(--royal-deep);color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;font:500 .95rem "DM Sans",system-ui,sans-serif;cursor:pointer}
+.lang:hover{background:var(--royal)}
+.visit .addr{font-weight:500;color:var(--text);font-size:1.3rem;margin:14px 0 0}
+.hero-inner{position:relative;z-index:1}
+.bubbles{position:absolute;inset:0;pointer-events:none}
+.bubbles span{position:absolute;bottom:-90px;left:var(--l);width:var(--s);height:var(--s);border-radius:50%;border:2px solid rgba(255,255,255,.5);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.55) 0,rgba(255,255,255,.12) 38%,rgba(255,255,255,.04) 100%);opacity:0;animation:rise var(--d) linear var(--t) infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}50%{transform:translate(18px,-45vh)}90%{opacity:1}100%{transform:translate(-12px,-110vh);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bubbles span{animation:none;opacity:1;transform:translateY(calc(var(--y)*-1))}}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.65);padding:12px 22px;margin:8px 0 0 8px}
+.tips-hero{background:var(--royal);color:#fff;padding:72px 24px 56px;text-align:center}
+.tips-hero h1{font-size:clamp(2.4rem,7vw,4.5rem);font-weight:800;letter-spacing:-.03em}
+.tips-hero p{max-width:34em;margin:16px auto 0;color:#dbe5ff}
+.back{display:inline-block;margin-bottom:24px;color:#fff;text-decoration:none;font-weight:500;border-bottom:2px solid var(--gold)}
+.tips-wrap{max-width:1040px;margin:0 auto;padding:48px 24px 0}
+.tip{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.tip .n{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:2.2rem;line-height:1;color:var(--text);border-bottom:4px solid var(--gold);padding-bottom:4px}
+.tip h3{font-size:1.25rem;font-weight:800;margin-bottom:6px}
+.tip p{margin:0;color:var(--muted)}
+.rule{border-left:6px solid var(--gold)}
+.rule p{color:var(--text);font-weight:500}
+</style>
+</head>
+<body>
+<button class="lang" type="button" id="langBtn" aria-label="Cambiar idioma / Change language">Español</button>
+<div id="home">
+<header class="hero">
+  <div class="bubbles" aria-hidden="true">
+    <span style="--s:54px;--l:5%;--d:12s;--t:-2s;--y:140px"></span>
+    <span style="--s:22px;--l:14%;--d:9s;--t:-6s;--y:320px"></span>
+    <span style="--s:78px;--l:24%;--d:15s;--t:-9s;--y:90px"></span>
+    <span style="--s:30px;--l:36%;--d:10s;--t:-1s;--y:420px"></span>
+    <span style="--s:16px;--l:46%;--d:8s;--t:-4s;--y:240px"></span>
+    <span style="--s:64px;--l:58%;--d:13s;--t:-7s;--y:180px"></span>
+    <span style="--s:26px;--l:68%;--d:9s;--t:-3s;--y:470px"></span>
+    <span style="--s:90px;--l:76%;--d:16s;--t:-11s;--y:60px"></span>
+    <span style="--s:38px;--l:86%;--d:11s;--t:-5s;--y:360px"></span>
+    <span style="--s:18px;--l:93%;--d:8s;--t:-2s;--y:200px"></span>
+    <span style="--s:44px;--l:50%;--d:14s;--t:-10s;--y:520px"></span>
+    <span style="--s:28px;--l:30%;--d:12s;--t:-8s;--y:280px"></span>
+  </div>
+  <div class="hero-inner">
+    <div>
+      <svg class="crown" viewBox="0 0 64 44" aria-hidden="true"><path d="M4 40 L8 12 L22 26 L32 4 L42 26 L56 12 L60 40 Z" fill="#f2b632"/><circle cx="8" cy="10" r="4" fill="#f2b632"/><circle cx="32" cy="3" r="4" fill="#f2b632"/><circle cx="56" cy="10" r="4" fill="#f2b632"/></svg>
+      <h1>The Royal Laundromat<span>Federal Heights, Colorado</span></h1>
+      <p><span class="en">Clean clothes, fair prices, and a place that treats your laundry day like it matters.</span><span class="es">Ropa limpia, precios justos y un lugar que le da importancia a su día de lavandería.</span></p>
+      <a class="btn" href="#visit"><span class="en">Find us</span><span class="es">Encuéntrenos</span></a>
+      <a class="btn ghost" href="#tips"><span class="en">Washing tips</span><span class="es">Consejos de lavado</span></a>
+    </div>
+    <div class="washer" role="img" aria-label="Illustration of a front-loading washing machine">
+      <div class="door"><div class="water"></div><div class="water b"></div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="services">
+    <h2><span class="en">Everything for laundry day</span><span class="es">Todo para su día de lavandería</span></h2>
+    <div class="grid">
+      <div class="card"><h3><span class="en">Wash</span><span class="es">Lavar</span></h3><p><span class="en">Washers sized for a single outfit or a full family load, so you only pay for what you need.</span><span class="es">Lavadoras de distintos tamaños, para una prenda o para toda la familia, y solo paga lo que necesita.</span></p></div>
+      <div class="card"><h3><span class="en">Dry</span><span class="es">Secar</span></h3><p><span class="en">Strong, even dryers that get you out the door faster.</span><span class="es">Secadoras potentes y parejas que le ahorran tiempo.</span></p></div>
+      <div class="card"><h3><span class="en">Fold</span><span class="es">Doblar</span></h3><p><span class="en">Room to spread out and fold while you wait, so your clothes go home ready to put away.</span><span class="es">Espacio para extender y doblar mientras espera, para que su ropa llegue a casa lista para guardar.</span></p></div>
+      <div class="card"><h3><span class="en">Wash &amp; fold</span><span class="es">Lavado y doblado</span></h3><p><span class="en">Drop off your laundry and we'll wash, dry, and fold it for you. $1.99 per pound, ready in 2 days. By appointment: call <a href="tel:+17202513814">720-251-3814</a>.</span><span class="es">Déjenos su ropa y nosotros la lavamos, la secamos y la doblamos por usted. $1.99 por libra, lista en 2 días. Con cita previa: llame al <a href="tel:+17202513814">720-251-3814</a>.</span></p></div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2><span class="en">House rules</span><span class="es">Reglas de la casa</span></h2>
+    <div class="grid">
+      <div class="card rule"><p><span class="en">We are not responsible for lost or damaged clothes.</span><span class="es">No nos hacemos responsables por ropa perdida o dañada.</span></p></div>
+      <div class="card rule"><p><span class="en">Please do not leave your clothes unattended.</span><span class="es">Por favor, no deje su ropa sin atender.</span></p></div>
+      <div class="card rule"><p><span class="en">Please watch your children.</span><span class="es">Por favor, vigile a sus niños.</span></p></div>
+      <div class="card rule"><p><span class="en">No harsh chemicals.</span><span class="es">No se permiten químicos fuertes.</span></p></div>
+      <div class="card rule"><p><span class="en">Put powder detergent and soap pods directly inside the washer.</span><span class="es">Ponga el detergente en polvo y las cápsulas de jabón directamente dentro de la lavadora.</span></p></div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="visit">
+      <div>
+        <h2 style="margin-bottom:0"><span class="en">Visit The Royal Laundromat</span><span class="es">Visite The Royal Laundromat</span></h2>
+        <p class="addr">1610 W. 92nd Ave<br>Federal Heights, CO</p>
+        <p class="addr"><span class="en">Open every day, 6 am to 9 pm<br>Holidays included</span><span class="es">Abierto todos los días, de 6 a.m. a 9 p.m.<br>Incluso los días festivos</span></p>
+        <p class="addr"><a href="tel:+17202513814">720-251-3814</a></p>
+        <p><span class="en">Open the map for directions.</span><span class="es">Abra el mapa para ver cómo llegar.</span></p>
+        <p><span class="en">Problems, comments, or suggestions? Call <a href="tel:+17202513814">720-251-3814</a> or <a href="tel:+17202513874">720-251-3874</a>.</span><span class="es">¿Problemas, comentarios o sugerencias? Llame al <a href="tel:+17202513814">720-251-3814</a> o al <a href="tel:+17202513874">720-251-3874</a>.</span></p>
+      </div>
+      <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=Royal+Laundromat+1610+W+92nd+Ave+Federal+Heights+CO" target="_blank" rel="noopener"><span class="en">Get directions</span><span class="es">Cómo llegar</span></a>
+    </div>
+  </section>
+</main>
+</div>
+
+<div id="tips" hidden>
+  <div class="tips-hero">
+    <a class="back" href="#home"><span class="en">← Back to The Royal Laundromat</span><span class="es">← Volver a The Royal Laundromat</span></a>
+    <h1><span class="en">Washing tips</span><span class="es">Consejos de lavado</span></h1>
+    <p><span class="en">A few simple habits for cleaner clothes that last longer.</span><span class="es">Unos hábitos sencillos para que su ropa quede más limpia y dure más.</span></p>
+  </div>
+  <div class="tips-wrap">
+    <div class="grid">
+      <div class="card tip"><div class="n">1</div><div><h3><span class="en">Sort before you wash</span><span class="es">Separe antes de lavar</span></h3><p><span class="en">Wash lights, darks, and bright colors separately. Keep towels and heavy items apart from delicates.</span><span class="es">Lave por separado la ropa clara, la oscura y la de colores vivos. Separe las toallas y las prendas pesadas de las delicadas.</span></p></div></div>
+      <div class="card tip"><div class="n">2</div><div><h3><span class="en">Check pockets and fasteners</span><span class="es">Revise bolsillos y cierres</span></h3><p><span class="en">Empty pockets, zip zippers, and close Velcro so nothing snags or ends up in the dryer.</span><span class="es">Vacíe los bolsillos, suba los cierres y cierre el velcro para que nada se enganche ni termine en la secadora.</span></p></div></div>
+      <div class="card tip"><div class="n">3</div><div><h3><span class="en">Read the care label</span><span class="es">Lea la etiqueta</span></h3><p><span class="en">The tag on each garment shows the right water temperature and dryer setting. When in doubt, wash cold and dry on low.</span><span class="es">La etiqueta de cada prenda indica la temperatura del agua y el ajuste de secado correctos. Si tiene dudas, lave con agua fría y seque a temperatura baja.</span></p></div></div>
+      <div class="card tip"><div class="n">4</div><div><h3><span class="en">Don’t overstuff</span><span class="es">No llene de más</span></h3><p><span class="en">Clothes get cleaner with room to move. Fill the washer about three-quarters full, and don’t pack the dryer either.</span><span class="es">La ropa se lava mejor cuando tiene espacio para moverse. Llene la lavadora hasta unas tres cuartas partes y no apriete la secadora.</span></p></div></div>
+      <div class="card tip"><div class="n">5</div><div><h3><span class="en">Use the right detergent</span><span class="es">Use el detergente correcto</span></h3><p><span class="en">More soap doesn’t mean cleaner clothes. Follow the label, and use HE detergent in high-efficiency machines.</span><span class="es">Más jabón no significa ropa más limpia. Siga la etiqueta y use detergente HE en las máquinas de alta eficiencia.</span></p></div></div>
+      <div class="card tip"><div class="n">6</div><div><h3><span class="en">Treat stains early</span><span class="es">Trate las manchas pronto</span></h3><p><span class="en">Dab or rinse stains as soon as you can, and check them before drying. Heat can set a stain for good.</span><span class="es">Limpie o enjuague las manchas lo antes posible y revíselas antes de secar. El calor puede fijar una mancha para siempre.</span></p></div></div>
+      <div class="card tip"><div class="n">7</div><div><h3><span class="en">Big items need big machines</span><span class="es">Las prendas grandes necesitan máquinas grandes</span></h3><p><span class="en">Comforters, blankets, and rugs need extra room. Ask which machine fits best.</span><span class="es">Los edredones, las cobijas y los tapetes necesitan más espacio. Pregunte qué máquina es la mejor.</span></p></div></div>
+      <div class="card tip"><div class="n">8</div><div><h3><span class="en">Take clothes out promptly</span><span class="es">Saque la ropa pronto</span></h3><p><span class="en">Fold or hang clothes right out of the dryer to cut down on wrinkles.</span><span class="es">Doble o cuelgue la ropa al sacarla de la secadora para que se arrugue menos.</span></p></div></div>
+    </div>
+    <section>
+      <div class="visit">
+        <div>
+          <h2 style="margin-bottom:0"><span class="en">Not in the mood to fold?</span><span class="es">¿No tiene ganas de doblar?</span></h2>
+          <p><span class="en">Let us do it. Ask about our wash and fold service, by appointment.</span><span class="es">Déjenos hacerlo a nosotros. Pregunte por nuestro servicio de lavado y doblado, con cita previa.</span></p>
+        </div>
+        <a class="btn alt" href="#services"><span class="en">See our services</span><span class="es">Vea nuestros servicios</span></a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>© The Royal Laundromat · Federal Heights, CO</footer>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('langBtn');
+  function set(l){
+    root.setAttribute('data-lang',l);root.lang=l;
+    btn.textContent=l==='en'?'Español':'English';
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  var start='en';
+  try{start=localStorage.getItem('lang')||''}catch(e){}
+  if(start!=='en'&&start!=='es'){start=(navigator.language||'en').slice(0,2)==='es'?'es':'en'}
+  set(start);
+  btn.addEventListener('click',function(){set(root.getAttribute('data-lang')==='en'?'es':'en')});
+})();
+(function(){
+  var home=document.getElementById('home'),tips=document.getElementById('tips');
+  function route(){
+    var t=location.hash==='#tips';
+    tips.hidden=!t;home.hidden=t;
+    if(t){window.scrollTo(0,0);return}
+    var id=location.hash.slice(1),el=id&&document.getElementById(id);
+    if(el){el.scrollIntoView()}else{window.scrollTo(0,0)}
+  }
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
+</body>
+</html>
