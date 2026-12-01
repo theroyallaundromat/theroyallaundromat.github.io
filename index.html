@@ -5,6 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Royal Laundromat | Federal Heights, CO</title>
 <meta name="description" content="The Royal Laundromat in Federal Heights, Colorado. Clean clothes, fair prices, no fuss.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Royal Laundromat">
+<meta property="og:title" content="The Royal Laundromat | Federal Heights, CO">
+<meta property="og:description" content="Clean clothes, fair prices, no fuss. Open daily 6 am to 9 pm at 1610 W 92nd Ave, Federal Heights. Wash &amp; fold $1.99 per pound, with pickup available.">
+<meta property="og:url" content="https://justinduran11.github.io/royal-laundromat/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DryCleaningOrLaundry",
+  "name": "The Royal Laundromat",
+  "description": "Self-service laundromat with wash & fold service in Federal Heights, Colorado.",
+  "url": "https://justinduran11.github.io/royal-laundromat/",
+  "telephone": "+1-720-251-3814",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1610 W 92nd Ave",
+    "addressLocality": "Federal Heights",
+    "addressRegion": "CO",
+    "postalCode": "80260",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "06:00",
+    "closes": "21:00"
+  }],
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Royal+Laundromat+1610+W+92nd+Ave+Federal+Heights+CO"
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -15,19 +47,23 @@
   padding-bottom:env(safe-area-inset-bottom,0px);
   --royal:#1d3fb8; --royal-deep:#122a7d; --gold:#f2b632; --suds:#e9f1ff;
   --bg:#ffffff; --text:#14213d; --muted:#4a5878; --card:#f3f7ff; --line:#cfdcf7;
+  --accent:#1d3fb8; --bad:#b3261e;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0c1330; --text:#eaf0ff; --muted:#a9b7dc; --card:#131d46; --line:#27356b; --suds:#16224f;
+    --accent:#8fb0ff; --bad:#ff8a80;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0c1330; --text:#eaf0ff; --muted:#a9b7dc; --card:#131d46; --line:#27356b; --suds:#16224f;
+  --accent:#8fb0ff; --bad:#ff8a80;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.6}
 h1,h2,h3{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;line-height:1.05;margin:0}
@@ -42,6 +78,15 @@ a{color:inherit}
 .hero p{max-width:30em;color:#dbe5ff;margin:22px 0 28px}
 .btn{display:inline-block;background:var(--gold);color:#241a00;font-weight:500;text-decoration:none;padding:14px 24px;border-radius:999px;transition:transform .15s ease}
 .btn:hover{transform:translateY(-2px)}
+button.btn{border:0;font:inherit;font-weight:500;cursor:pointer}
+
+.info{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:500;color:#fff}
+.info li{display:flex;align-items:center;gap:8px}
+.info svg{width:20px;height:20px;flex:none}
+.info a{color:#fff;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn.ghost{margin:0}
+.tips-link{display:inline-block;margin-top:20px;color:#dbe5ff;font-weight:500;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
 
 .washer{position:relative;width:min(100%,360px);aspect-ratio:1;margin-inline:auto;border-radius:36px;background:var(--royal-deep);border:3px solid rgba(255,255,255,.18);display:grid;place-items:center}
 .washer::before{content:"";position:absolute;top:18px;left:22px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:24px 0 0 rgba(255,255,255,.35),48px 0 0 rgba(255,255,255,.35)}
@@ -63,11 +108,95 @@ h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em;ma
 .btn.alt{background:var(--royal);color:#fff}
 footer{max-width:1040px;margin:0 auto;padding:64px 24px 40px;color:var(--muted);font-size:.95rem}
 
+/* Services */
+.wf{background:var(--royal);border-color:transparent;color:#fff;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:34px;margin-bottom:18px}
+.wf h3{font-size:clamp(1.6rem,3.5vw,2rem)}
+.wf p{color:#dbe5ff;max-width:34em}
+.wf a{color:#fff}
+.wf strong{color:var(--gold);font-weight:500}
+.wf .btn{margin-top:20px;color:#241a00}
+.price{text-align:center;background:var(--royal-deep);border:2px solid var(--gold);border-radius:22px;padding:20px 30px}
+.price b{display:block;font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:clamp(3rem,7vw,4rem);line-height:1;letter-spacing:-.02em;color:var(--gold)}
+.price span{display:block;margin-top:6px;font-weight:500;font-size:1.1rem}
+.three{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+
+/* Schedule */
+.lead{color:var(--muted);max-width:40em;margin:-12px 0 24px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px;display:grid;gap:20px;grid-template-columns:1fr 1fr}
+.form .full{grid-column:1/-1}
+.form label.lbl,.form legend{display:block;font-weight:500;margin-bottom:6px;padding:0}
+.form .opt{color:var(--muted);font-weight:400}
+.form input[type=text],.form input[type=tel],.form input[type=date],.form textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px}
+.form textarea{min-height:96px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(242,182,50,.45)}
+.form [aria-invalid="true"]{border-color:var(--bad)!important}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.choices{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.choices.four{grid-template-columns:repeat(4,1fr)}
+.choice{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;line-height:1.3;min-height:50px}
+.choice input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--royal)}
+.choice:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.choice:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+fieldset[aria-invalid="true"] .choice{border-color:var(--bad)}
+.err{color:var(--bad);font-size:.95rem;margin:6px 0 0}
+.notice{border-left:6px solid var(--gold);background:var(--bg);border-radius:10px;padding:12px 16px;margin:0;font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn.outline{background:transparent;color:var(--text);border:2px solid var(--accent);padding:12px 22px}
+.btn[disabled]{opacity:.65;cursor:wait;transform:none}
+.alt-call{margin:0;color:var(--muted)}
+.alt-call a{color:var(--text);font-weight:500}
+.status{border-radius:28px;padding:32px;border:2px solid var(--gold);background:var(--card)}
+.status.bad{border-color:var(--bad);margin-bottom:18px}
+.status h3{font-size:1.6rem;font-weight:800;margin-bottom:8px}
+.status p{margin:0 0 6px;color:var(--text)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* House rules */
+.rules{list-style:none;margin:0;padding:6px 28px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:20px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:44px}
+.rules li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.rules li:nth-child(3),.rules li:last-child{border-bottom:0}
+.rules p{margin:0;font-weight:500}
+.ico{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#241a00;display:grid;place-items:center}
+.ico svg{width:24px;height:24px}
+
+/* Visit */
+.visit.v2{grid-template-columns:1.05fr 1fr;align-items:stretch}
+.visit .mt{margin-top:22px;align-self:start}
+.map{display:block;width:100%;height:100%;min-height:340px;border:0;border-radius:20px;background:var(--card)}
+
+/* Sticky call button (phones) */
+.callbar{display:none}
+
 @media (max-width:760px){
   .hero-inner{grid-template-columns:1fr;padding-top:40px}
   .washer{width:min(80%,300px)}
-  .visit{grid-template-columns:1fr;padding:28px}
+  .visit,.visit.v2{grid-template-columns:1fr;padding:28px}
+  .rules{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
+  .rules li:nth-child(3){border-bottom:1px solid var(--line)}
 }
+@media (max-width:700px){
+  .washer{display:none}
+  .hero-inner{padding-bottom:56px}
+  .bubbles span:nth-child(n+7){display:none}
+  .hero .bubbles span{width:14px;height:14px;animation-name:rise-sm}
+  .bubbles span:nth-child(odd){left:4px}
+  .bubbles span:nth-child(even){left:auto;right:4px}
+  .hero .bubbles span:nth-child(3n){width:10px;height:10px}
+  .hero .bubbles span:nth-child(4n){width:18px;height:18px}
+  .wf{grid-template-columns:1fr;padding:26px;gap:20px}
+  .price{justify-self:start;text-align:left;padding:16px 24px}
+  .three{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr;padding:22px}
+  .choices.four{grid-template-columns:1fr 1fr}
+  .callbar{display:flex;position:fixed;z-index:40;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);justify-content:center;align-items:center;gap:10px;background:var(--gold);color:#241a00;font-weight:500;font-size:1.1rem;text-decoration:none;padding:14px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  .callbar svg{width:22px;height:22px}
+  body{padding-bottom:84px}
+}
+@media (max-width:520px){
+  .choices{grid-template-columns:1fr}
+  .actions .btn{width:100%;text-align:center}
+}
+@keyframes rise-sm{0%{transform:translateY(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-110vh);opacity:0}}
 html[data-lang="en"] .es{display:none}
 html[data-lang="es"] .en{display:none}
 .lang{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);right:16px;z-index:50;background:var(--royal-deep);color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;font:500 .95rem "DM Sans",system-ui,sans-serif;cursor:pointer}
@@ -88,8 +217,6 @@ html[data-lang="es"] .en{display:none}
 .tip .n{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:2.2rem;line-height:1;color:var(--text);border-bottom:4px solid var(--gold);padding-bottom:4px}
 .tip h3{font-size:1.25rem;font-weight:800;margin-bottom:6px}
 .tip p{margin:0;color:var(--muted)}
-.rule{border-left:6px solid var(--gold)}
-.rule p{color:var(--text);font-weight:500}
 </style>
 </head>
 <body>
@@ -114,9 +241,17 @@ html[data-lang="es"] .en{display:none}
     <div>
       <svg class="crown" viewBox="0 0 64 44" aria-hidden="true"><path d="M4 40 L8 12 L22 26 L32 4 L42 26 L56 12 L60 40 Z" fill="#f2b632"/><circle cx="8" cy="10" r="4" fill="#f2b632"/><circle cx="32" cy="3" r="4" fill="#f2b632"/><circle cx="56" cy="10" r="4" fill="#f2b632"/></svg>
       <h1>The Royal Laundromat<span>Federal Heights, Colorado</span></h1>
+      <ul class="info">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f2b632" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="en">Open daily 6 am – 9 pm</span><span class="es">Abierto todos los días, 6 a.m. – 9 p.m.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f2b632" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+17202513814">720-251-3814</a></li>
+      </ul>
       <p><span class="en">Clean clothes, fair prices, and a place that treats your laundry day like it matters.</span><span class="es">Ropa limpia, precios justos y un lugar que le da importancia a su día de lavandería.</span></p>
-      <a class="btn" href="#visit"><span class="en">Find us</span><span class="es">Encuéntrenos</span></a>
-      <a class="btn ghost" href="#tips"><span class="en">Washing tips</span><span class="es">Consejos de lavado</span></a>
+      <div class="cta">
+        <a class="btn" href="tel:+17202513814"><span class="en">Call now</span><span class="es">Llamar ahora</span></a>
+        <a class="btn ghost" href="#schedule"><span class="en">Schedule</span><span class="es">Agendar</span></a>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Royal+Laundromat+1610+W+92nd+Ave+Federal+Heights+CO" target="_blank" rel="noopener"><span class="en">Get directions</span><span class="es">Cómo llegar</span></a>
+      </div>
+      <a class="tips-link" href="#tips"><span class="en">Washing tips →</span><span class="es">Consejos de lavado →</span></a>
     </div>
     <div class="washer" role="img" aria-label="Illustration of a front-loading washing machine">
       <div class="door"><div class="water"></div><div class="water b"></div></div>
@@ -127,36 +262,121 @@ html[data-lang="es"] .en{display:none}
 <main>
   <section id="services">
     <h2><span class="en">Everything for laundry day</span><span class="es">Todo para su día de lavandería</span></h2>
-    <div class="grid">
+    <div class="card wf">
+      <div>
+        <h3><span class="en">Wash &amp; fold</span><span class="es">Lavado y doblado</span></h3>
+        <p><span class="en">Drop off your laundry and we'll wash, dry, and fold it for you. <strong>$1.99 per pound</strong>, ready in 2 days. By appointment: call <a href="tel:+17202513814">720-251-3814</a>.</span><span class="es">Déjenos su ropa y nosotros la lavamos, la secamos y la doblamos por usted. <strong>$1.99 por libra</strong>, lista en 2 días. Con cita previa: llame al <a href="tel:+17202513814">720-251-3814</a>.</span></p>
+        <a class="btn" href="#schedule"><span class="en">Schedule a pickup or drop-off</span><span class="es">Agende una recogida o entrega</span></a>
+      </div>
+      <div class="price"><b>$1.99</b><span><span class="en">per pound</span><span class="es">por libra</span></span></div>
+    </div>
+    <div class="three">
       <div class="card"><h3><span class="en">Wash</span><span class="es">Lavar</span></h3><p><span class="en">Washers sized for a single outfit or a full family load, so you only pay for what you need.</span><span class="es">Lavadoras de distintos tamaños, para una prenda o para toda la familia, y solo paga lo que necesita.</span></p></div>
       <div class="card"><h3><span class="en">Dry</span><span class="es">Secar</span></h3><p><span class="en">Strong, even dryers that get you out the door faster.</span><span class="es">Secadoras potentes y parejas que le ahorran tiempo.</span></p></div>
       <div class="card"><h3><span class="en">Fold</span><span class="es">Doblar</span></h3><p><span class="en">Room to spread out and fold while you wait, so your clothes go home ready to put away.</span><span class="es">Espacio para extender y doblar mientras espera, para que su ropa llegue a casa lista para guardar.</span></p></div>
-      <div class="card"><h3><span class="en">Wash &amp; fold</span><span class="es">Lavado y doblado</span></h3><p><span class="en">Drop off your laundry and we'll wash, dry, and fold it for you. $1.99 per pound, ready in 2 days. By appointment: call <a href="tel:+17202513814">720-251-3814</a>.</span><span class="es">Déjenos su ropa y nosotros la lavamos, la secamos y la doblamos por usted. $1.99 por libra, lista en 2 días. Con cita previa: llame al <a href="tel:+17202513814">720-251-3814</a>.</span></p></div>
     </div>
+  </section>
+
+  <section id="schedule">
+    <h2><span class="en">Schedule a pickup or drop-off</span><span class="es">Agende una recogida o entrega</span></h2>
+    <p class="lead"><span class="en">Tell us what works for you. This is a request, not a confirmed appointment: we'll call or text you to confirm the time.</span><span class="es">Díganos qué le conviene. Esto es una solicitud, no una cita confirmada: le llamaremos o le enviaremos un mensaje de texto para confirmar la hora.</span></p>
+
+    <div class="status" id="okBox" role="status" tabindex="-1" hidden>
+      <h3><span class="en">Thank you! We got your request.</span><span class="es">¡Gracias! Recibimos su solicitud.</span></h3>
+      <p><span class="en">We'll call or text you to confirm. Your time isn't booked until we confirm it.</span><span class="es">Le llamaremos o le enviaremos un mensaje de texto para confirmar. Su horario no está reservado hasta que se lo confirmemos.</span></p>
+      <p><span class="en">Questions? Call <a href="tel:+17202513814">720-251-3814</a>.</span><span class="es">¿Preguntas? Llame al <a href="tel:+17202513814">720-251-3814</a>.</span></p>
+    </div>
+    <div class="status bad" id="errBox" role="alert" tabindex="-1" hidden>
+      <p><span class="en">Sorry, we couldn't send your request. Please call us at <a href="tel:+17202513814">720-251-3814</a>, or use "Send as text instead" below.</span><span class="es">Lo sentimos, no pudimos enviar su solicitud. Por favor llámenos al <a href="tel:+17202513814">720-251-3814</a> o use "Enviar por mensaje de texto" abajo.</span></p>
+    </div>
+
+    <form class="form" id="schedForm" novalidate>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div>
+        <label class="lbl" for="f-name"><span class="en">Your name</span><span class="es">Su nombre</span></label>
+        <input type="text" id="f-name" autocomplete="name" required aria-describedby="e-name">
+        <p class="err" id="e-name" hidden><span class="en">Please enter your name.</span><span class="es">Por favor escriba su nombre.</span></p>
+      </div>
+      <div>
+        <label class="lbl" for="f-phone"><span class="en">Phone number</span><span class="es">Número de teléfono</span></label>
+        <input type="tel" id="f-phone" autocomplete="tel" inputmode="tel" required aria-describedby="e-phone">
+        <p class="err" id="e-phone" hidden><span class="en">Please enter a phone number we can call or text.</span><span class="es">Por favor escriba un número al que podamos llamar o enviar mensajes.</span></p>
+      </div>
+
+      <fieldset class="full" id="fs-service" aria-describedby="e-service">
+        <legend><span class="en">Service</span><span class="es">Servicio</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="service" value="dropoff" required><span><span class="en">I'll drop off at the laundromat</span><span class="es">Yo la llevo a la lavandería</span></span></label>
+          <label class="choice"><input type="radio" name="service" value="pickup"><span><span class="en">Pickup at my house</span><span class="es">Recogida en mi casa</span></span></label>
+        </div>
+        <p class="err" id="e-service" hidden><span class="en">Please choose drop-off or pickup.</span><span class="es">Por favor elija si la trae usted o la recogemos.</span></p>
+      </fieldset>
+
+      <div class="full" id="addrWrap" hidden>
+        <label class="lbl" for="f-addr"><span class="en">Pickup address</span><span class="es">Dirección para recoger</span></label>
+        <input type="text" id="f-addr" autocomplete="street-address" aria-describedby="e-addr" data-ph-en="Street, apartment number, city" data-ph-es="Calle, número de apartamento, ciudad">
+        <p class="err" id="e-addr" hidden><span class="en">Please enter the address for pickup.</span><span class="es">Por favor escriba la dirección para recoger.</span></p>
+      </div>
+
+      <div class="full">
+        <label class="lbl" for="f-date"><span class="en">Preferred date</span><span class="es">Fecha preferida</span></label>
+        <input type="date" id="f-date" required aria-describedby="e-date" style="max-width:320px">
+        <p class="err" id="e-date" hidden><span class="en">Please pick today or a later date.</span><span class="es">Por favor elija hoy o una fecha posterior.</span></p>
+      </div>
+
+      <fieldset class="full" id="fs-time" aria-describedby="e-time">
+        <legend><span class="en">Preferred time window</span><span class="es">Horario preferido</span></legend>
+        <div class="choices four">
+          <label class="choice"><input type="radio" name="time" value="morning" required><span><span class="en">Morning (6–10 am)</span><span class="es">Mañana (6–10 a.m.)</span></span></label>
+          <label class="choice"><input type="radio" name="time" value="midday"><span><span class="en">Midday (10 am–2 pm)</span><span class="es">Mediodía (10 a.m.–2 p.m.)</span></span></label>
+          <label class="choice"><input type="radio" name="time" value="afternoon"><span><span class="en">Afternoon (2–6 pm)</span><span class="es">Tarde (2–6 p.m.)</span></span></label>
+          <label class="choice"><input type="radio" name="time" value="evening"><span><span class="en">Evening (6–9 pm)</span><span class="es">Noche (6–9 p.m.)</span></span></label>
+        </div>
+        <p class="err" id="e-time" hidden><span class="en">Please choose a time window.</span><span class="es">Por favor elija un horario.</span></p>
+      </fieldset>
+
+      <div class="full">
+        <label class="lbl" for="f-amount"><span class="en">About how many loads or pounds?</span><span class="es">¿Más o menos cuántas cargas o libras?</span> <span class="opt"><span class="en">(optional)</span><span class="es">(opcional)</span></span></label>
+        <input type="text" id="f-amount" data-ph-en="For example: 3 loads, or about 25 lbs" data-ph-es="Por ejemplo: 3 cargas, o unas 25 libras" style="max-width:420px">
+      </div>
+      <div class="full">
+        <label class="lbl" for="f-notes"><span class="en">Notes</span><span class="es">Notas</span> <span class="opt"><span class="en">(optional)</span><span class="es">(opcional)</span></span></label>
+        <textarea id="f-notes" rows="3" data-ph-en="Gate code, special care, anything we should know" data-ph-es="Código de la entrada, cuidados especiales, lo que debamos saber"></textarea>
+      </div>
+
+      <p class="notice full"><span class="en">Your date and time are a request. We'll call or text you to confirm.</span><span class="es">La fecha y la hora son una solicitud. Le llamaremos o le enviaremos un mensaje de texto para confirmar.</span></p>
+
+      <div class="full actions">
+        <button type="submit" class="btn alt" id="sendBtn"><span class="idle"><span class="en">Send request</span><span class="es">Enviar solicitud</span></span><span class="busy" hidden><span class="en">Sending…</span><span class="es">Enviando…</span></span></button>
+        <button type="button" class="btn outline" id="smsBtn"><span class="en">Send as text instead</span><span class="es">Enviar por mensaje de texto</span></button>
+      </div>
+      <p class="alt-call full"><span class="en">Or call <a href="tel:+17202513814">720-251-3814</a> or <a href="tel:+17202513874">720-251-3874</a></span><span class="es">O llame al <a href="tel:+17202513814">720-251-3814</a> o al <a href="tel:+17202513874">720-251-3874</a></span></p>
+    </form>
   </section>
 
   <section id="rules">
     <h2><span class="en">House rules</span><span class="es">Reglas de la casa</span></h2>
-    <div class="grid">
-      <div class="card rule"><p><span class="en">We are not responsible for lost or damaged clothes.</span><span class="es">No nos hacemos responsables por ropa perdida o dañada.</span></p></div>
-      <div class="card rule"><p><span class="en">Please do not leave your clothes unattended.</span><span class="es">Por favor, no deje su ropa sin atender.</span></p></div>
-      <div class="card rule"><p><span class="en">Please watch your children.</span><span class="es">Por favor, vigile a sus niños.</span></p></div>
-      <div class="card rule"><p><span class="en">No harsh chemicals.</span><span class="es">No se permiten químicos fuertes.</span></p></div>
-      <div class="card rule"><p><span class="en">Put powder detergent and soap pods directly inside the washer.</span><span class="es">Ponga el detergente en polvo y las cápsulas de jabón directamente dentro de la lavadora.</span></p></div>
-    </div>
+    <ul class="rules">
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c0 2-1.5 3-4 3S8 5 8 3z"/></svg></span><p><span class="en">We are not responsible for lost or damaged clothes.</span><span class="es">No nos hacemos responsables por ropa perdida o dañada.</span></p></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><p><span class="en">Please do not leave your clothes unattended.</span><span class="es">Por favor, no deje su ropa sin atender.</span></p></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2.5"/><path d="M6 10l6-2 6 2M12 8v6m0 0-3 7m3-7 3 7"/></svg></span><p><span class="en">Please watch your children.</span><span class="es">Por favor, vigile a sus niños.</span></p></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M3 3l18 18"/></svg></span><p><span class="en">No harsh chemicals.</span><span class="es">No se permiten químicos fuertes.</span></p></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><circle cx="12" cy="13" r="5"/><path d="M7 6h2"/></svg></span><p><span class="en">Put powder detergent and soap pods directly inside the washer.</span><span class="es">Ponga el detergente en polvo y las cápsulas de jabón directamente dentro de la lavadora.</span></p></li>
+    </ul>
   </section>
 
   <section id="visit">
-    <div class="visit">
+    <div class="visit v2">
       <div>
         <h2 style="margin-bottom:0"><span class="en">Visit The Royal Laundromat</span><span class="es">Visite The Royal Laundromat</span></h2>
-        <p class="addr">1610 W. 92nd Ave<br>Federal Heights, CO</p>
+        <p class="addr">1610 W 92nd Ave<br>Federal Heights, CO 80260</p>
         <p class="addr"><span class="en">Open every day, 6 am to 9 pm<br>Holidays included</span><span class="es">Abierto todos los días, de 6 a.m. a 9 p.m.<br>Incluso los días festivos</span></p>
         <p class="addr"><a href="tel:+17202513814">720-251-3814</a></p>
-        <p><span class="en">Open the map for directions.</span><span class="es">Abra el mapa para ver cómo llegar.</span></p>
         <p><span class="en">Problems, comments, or suggestions? Call <a href="tel:+17202513814">720-251-3814</a> or <a href="tel:+17202513874">720-251-3874</a>.</span><span class="es">¿Problemas, comentarios o sugerencias? Llame al <a href="tel:+17202513814">720-251-3814</a> o al <a href="tel:+17202513874">720-251-3874</a>.</span></p>
+        <a class="btn alt mt" href="https://www.google.com/maps/search/?api=1&query=Royal+Laundromat+1610+W+92nd+Ave+Federal+Heights+CO" target="_blank" rel="noopener"><span class="en">Get directions</span><span class="es">Cómo llegar</span></a>
       </div>
-      <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=Royal+Laundromat+1610+W+92nd+Ave+Federal+Heights+CO" target="_blank" rel="noopener"><span class="en">Get directions</span><span class="es">Cómo llegar</span></a>
+      <iframe class="map" id="map" src="https://maps.google.com/maps?q=1610+W+92nd+Ave,+Federal+Heights,+CO+80260&amp;z=15&amp;hl=en&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map: The Royal Laundromat, 1610 W 92nd Ave, Federal Heights, CO" data-title-en="Map: The Royal Laundromat, 1610 W 92nd Ave, Federal Heights, CO" data-title-es="Mapa: The Royal Laundromat, 1610 W 92nd Ave, Federal Heights, CO"></iframe>
     </div>
   </section>
 </main>
@@ -192,12 +412,29 @@ html[data-lang="es"] .en{display:none}
 </div>
 
 <footer>© The Royal Laundromat · Federal Heights, CO</footer>
+
+<a class="callbar" href="tel:+17202513814"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="en">Call 720-251-3814</span><span class="es">Llamar al 720-251-3814</span></a>
+
 <script>
+/* =====================================================================
+   WEB3FORMS ACCESS KEY  <-- paste your key here (from web3forms.com)
+   Schedule requests are emailed to the address tied to this key.
+   ===================================================================== */
+var WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_KEY';
+
+var SHOP_SMS = '+17202513814';
+
 (function(){
   var root=document.documentElement,btn=document.getElementById('langBtn');
+  var map=document.getElementById('map');
   function set(l){
     root.setAttribute('data-lang',l);root.lang=l;
     btn.textContent=l==='en'?'Español':'English';
+    var i,els=document.querySelectorAll('[data-ph-en]');
+    for(i=0;i<els.length;i++)els[i].placeholder=els[i].getAttribute('data-ph-'+l);
+    els=document.querySelectorAll('[data-title-en]');
+    for(i=0;i<els.length;i++)els[i].title=els[i].getAttribute('data-title-'+l);
+    if(map){var src=map.getAttribute('src').replace(/hl=(en|es)/,'hl='+l);if(src!==map.getAttribute('src'))map.setAttribute('src',src)}
     try{localStorage.setItem('lang',l)}catch(e){}
   }
   var start='en';
@@ -217,6 +454,134 @@ html[data-lang="es"] .en{display:none}
   }
   window.addEventListener('hashchange',route);
   route();
+})();
+(function(){
+  var form=document.getElementById('schedForm');
+  if(!form)return;
+  var $=function(id){return document.getElementById(id)};
+  var addrWrap=$('addrWrap'),addr=$('f-addr'),date=$('f-date');
+  var okBox=$('okBox'),errBox=$('errBox'),sendBtn=$('sendBtn');
+
+  function pad(n){return (n<10?'0':'')+n}
+  function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  date.min=today();
+
+  function lang(){return document.documentElement.getAttribute('data-lang')==='es'?'es':'en'}
+  function checked(name){return form.querySelector('input[name="'+name+'"]:checked')}
+  function labelText(input,l){var s=input&&input.closest('label').querySelector('.'+l);return s?s.textContent:''}
+  function fmtDate(v,l){
+    if(!v)return '';
+    var p=v.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);
+    return d.toLocaleDateString(l==='es'?'es-US':'en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  }
+  function isPickup(){var s=checked('service');return !!s&&s.value==='pickup'}
+
+  function syncAddr(){
+    var p=isPickup();
+    addrWrap.hidden=!p;addr.required=p;
+    if(!p)showErr(addr,'e-addr',false);
+  }
+  form.addEventListener('change',function(e){
+    if(e.target.name==='service'){syncAddr();showErr($('fs-service'),'e-service',false)}
+    if(e.target.name==='time')showErr($('fs-time'),'e-time',false);
+  });
+  form.addEventListener('input',function(e){
+    var m={'f-name':'e-name','f-phone':'e-phone','f-addr':'e-addr','f-date':'e-date'};
+    if(m[e.target.id])showErr(e.target,m[e.target.id],false);
+  });
+
+  function showErr(el,id,on){
+    $(id).hidden=!on;
+    if(on)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');
+  }
+
+  function validate(){
+    var first=null;
+    function chk(ok,el,id,focusEl){showErr(el,id,!ok);if(!ok&&!first)first=focusEl||el}
+    chk($('f-name').value.trim()!=='',$('f-name'),'e-name');
+    chk($('f-phone').value.replace(/\D/g,'').length>=10,$('f-phone'),'e-phone');
+    chk(!!checked('service'),$('fs-service'),'e-service',form.querySelector('input[name="service"]'));
+    if(isPickup())chk(addr.value.trim()!=='',addr,'e-addr');
+    chk(!!date.value&&date.value>=today(),date,'e-date');
+    chk(!!checked('time'),$('fs-time'),'e-time',form.querySelector('input[name="time"]'));
+    if(first)first.focus();
+    return !first;
+  }
+
+  function values(l){
+    var s=checked('service'),t=checked('time');
+    return {
+      name:$('f-name').value.trim(),
+      phone:$('f-phone').value.trim(),
+      service:labelText(s,l),
+      address:isPickup()?addr.value.trim():'',
+      date:fmtDate(date.value,l),
+      time:labelText(t,l),
+      amount:$('f-amount').value.trim(),
+      notes:$('f-notes').value.trim()
+    };
+  }
+
+  function setBusy(b){
+    sendBtn.disabled=b;
+    sendBtn.querySelector('.idle').hidden=b;
+    sendBtn.querySelector('.busy').hidden=!b;
+  }
+  function done(){
+    setBusy(false);errBox.hidden=true;
+    form.reset();syncAddr();form.hidden=true;
+    okBox.hidden=false;okBox.focus();okBox.scrollIntoView({block:'center'});
+  }
+  function fail(){
+    setBusy(false);okBox.hidden=true;
+    errBox.hidden=false;errBox.focus();errBox.scrollIntoView({block:'center'});
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    errBox.hidden=true;
+    if(!validate())return;
+    if(form.elements.botcheck.checked){done();return}
+    if(!WEB3FORMS_ACCESS_KEY||WEB3FORMS_ACCESS_KEY==='YOUR_WEB3FORMS_KEY'){
+      if(window.console)console.warn('Web3Forms access key is not set.');
+      fail();return;
+    }
+    var v=values('en');
+    var payload={
+      access_key:WEB3FORMS_ACCESS_KEY,
+      subject:'New pickup/drop-off request - The Royal Laundromat',
+      from_name:'The Royal Laundromat website',
+      botcheck:false,
+      'Name':v.name,
+      'Phone':v.phone,
+      'Service':v.service,
+      'Pickup address':v.address||'(drop-off, not needed)',
+      'Preferred date':v.date+' ('+date.value+')',
+      'Time window':v.time,
+      'Loads or pounds':v.amount||'(not given)',
+      'Notes':v.notes||'(none)',
+      'Customer language':lang()==='es'?'Spanish':'English',
+      'Reminder':'This time is only a request. Call or text the customer to confirm.'
+    };
+    setBusy(true);
+    fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload)
+    }).then(function(r){return r.json()}).then(function(d){
+      if(d&&d.success)done();else fail();
+    }).catch(fail);
+  });
+
+  $('smsBtn').addEventListener('click',function(){
+    var l=lang(),v=values(l),L=l==='es'
+      ?{hi:'Hola, quiero agendar con The Royal Laundromat.',name:'Nombre',phone:'Teléfono',service:'Servicio',address:'Dirección',date:'Fecha',time:'Horario',amount:'Cargas/libras',notes:'Notas'}
+      :{hi:"Hi, I'd like to schedule with The Royal Laundromat.",name:'Name',phone:'Phone',service:'Service',address:'Address',date:'Date',time:'Time',amount:'Loads/lbs',notes:'Notes'};
+    var lines=[L.hi];
+    ['name','phone','service','address','date','time','amount','notes'].forEach(function(k){if(v[k])lines.push(L[k]+': '+v[k])});
+    var sep=/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)?'&':'?';
+    location.href='sms:'+SHOP_SMS+sep+'body='+encodeURIComponent(lines.join('\n'));
+  });
 })();
 </script>
 </body>
