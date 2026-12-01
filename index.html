@@ -532,7 +532,8 @@ var SHOP_SMS = '+17202513814';
     form.reset();syncAddr();form.hidden=true;
     okBox.hidden=false;okBox.focus();okBox.scrollIntoView({block:'center'});
   }
-  function fail(){
+  function fail(reason){
+    if(window.console)console.error('[Schedule form] Web3Forms did not accept the request:',reason||'(no details)');
     setBusy(false);okBox.hidden=true;
     errBox.hidden=false;errBox.focus();errBox.scrollIntoView({block:'center'});
   }
@@ -543,15 +544,16 @@ var SHOP_SMS = '+17202513814';
     if(!validate())return;
     if(form.elements.botcheck.checked){done();return}
     if(!WEB3FORMS_ACCESS_KEY||WEB3FORMS_ACCESS_KEY==='YOUR_WEB3FORMS_KEY'){
-      if(window.console)console.warn('Web3Forms access key is not set.');
-      fail();return;
+      fail('Access key is not set (WEB3FORMS_ACCESS_KEY near the top of the script).');return;
     }
     var v=values('en');
     var payload={
       access_key:WEB3FORMS_ACCESS_KEY,
       subject:'New pickup/drop-off request - The Royal Laundromat',
       from_name:'The Royal Laundromat website',
-      botcheck:false,
+      // botcheck (honeypot) is deliberately left out: an unchecked checkbox
+      // sends nothing, matching the Web3Forms docs. Bots that tick it are
+      // stopped above before anything is sent.
       'Name':v.name,
       'Phone':v.phone,
       'Service':v.service,
@@ -568,9 +570,15 @@ var SHOP_SMS = '+17202513814';
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify(payload)
-    }).then(function(r){return r.json()}).then(function(d){
-      if(d&&d.success)done();else fail();
-    }).catch(fail);
+    }).then(function(r){
+      return r.text().then(function(t){
+        var d=null;try{d=JSON.parse(t)}catch(_){}
+        if(r.ok&&d&&d.success){done();return}
+        fail('HTTP '+r.status+' - '+((d&&d.message)||t.slice(0,300)||'(empty response)'));
+      });
+    }).catch(function(err){
+      fail('Network/CORS error before Web3Forms replied: '+(err&&err.message?err.message:err));
+    });
   });
 
   $('smsBtn').addEventListener('click',function(){
