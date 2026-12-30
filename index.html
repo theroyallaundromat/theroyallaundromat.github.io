@@ -295,12 +295,12 @@ html[data-lang="es"] .en{display:none}
 
       <div>
         <label class="lbl" for="f-name"><span class="en">Your name</span><span class="es">Su nombre</span></label>
-        <input type="text" id="f-name" autocomplete="name" required aria-describedby="e-name">
+        <input type="text" id="f-name" maxlength="100" autocomplete="name" required aria-describedby="e-name">
         <p class="err" id="e-name" hidden><span class="en">Please enter your name.</span><span class="es">Por favor escriba su nombre.</span></p>
       </div>
       <div>
         <label class="lbl" for="f-phone"><span class="en">Phone number</span><span class="es">Número de teléfono</span></label>
-        <input type="tel" id="f-phone" autocomplete="tel" inputmode="tel" required aria-describedby="e-phone">
+        <input type="tel" id="f-phone" maxlength="32" autocomplete="tel" inputmode="tel" required aria-describedby="e-phone">
         <p class="err" id="e-phone" hidden><span class="en">Please enter a phone number we can call or text.</span><span class="es">Por favor escriba un número al que podamos llamar o enviar mensajes.</span></p>
       </div>
 
@@ -315,7 +315,7 @@ html[data-lang="es"] .en{display:none}
 
       <div class="full" id="addrWrap" hidden>
         <label class="lbl" for="f-addr"><span class="en">Pickup address</span><span class="es">Dirección para recoger</span></label>
-        <input type="text" id="f-addr" autocomplete="street-address" aria-describedby="e-addr" data-ph-en="Street, apartment number, city" data-ph-es="Calle, número de apartamento, ciudad">
+        <input type="text" id="f-addr" maxlength="240" autocomplete="street-address" aria-describedby="e-addr" data-ph-en="Street, apartment number, city" data-ph-es="Calle, número de apartamento, ciudad">
         <p class="err" id="e-addr" hidden><span class="en">Please enter the address for pickup.</span><span class="es">Por favor escriba la dirección para recoger.</span></p>
       </div>
 
@@ -338,15 +338,23 @@ html[data-lang="es"] .en{display:none}
 
       <div class="full">
         <label class="lbl" for="f-amount"><span class="en">About how many loads or pounds?</span><span class="es">¿Más o menos cuántas cargas o libras?</span> <span class="opt"><span class="en">(optional)</span><span class="es">(opcional)</span></span></label>
-        <input type="text" id="f-amount" data-ph-en="For example: 3 loads, or about 25 lbs" data-ph-es="Por ejemplo: 3 cargas, o unas 25 libras" style="max-width:420px">
+        <input type="text" id="f-amount" maxlength="80" data-ph-en="For example: 3 loads, or about 25 lbs" data-ph-es="Por ejemplo: 3 cargas, o unas 25 libras" style="max-width:420px">
       </div>
       <div class="full">
         <label class="lbl" for="f-notes"><span class="en">Notes</span><span class="es">Notas</span> <span class="opt"><span class="en">(optional)</span><span class="es">(opcional)</span></span></label>
-        <textarea id="f-notes" rows="3" data-ph-en="Gate code, special care, anything we should know" data-ph-es="Código de la entrada, cuidados especiales, lo que debamos saber"></textarea>
+        <textarea id="f-notes" aria-describedby="privacy" maxlength="500" rows="3" data-ph-en="For example, use fragrance-free detergent" data-ph-es="Por ejemplo, usar detergente sin perfume"></textarea>
       </div>
 
       <p class="notice full"><span class="en">Your date and time are a request. We'll call or text you to confirm.</span><span class="es">La fecha y la hora son una solicitud. Le llamaremos o le enviaremos un mensaje de texto para confirmar.</span></p>
 
+      <p class="notice full" id="privacy">
+        <span class="en"><strong>Protect your privacy.</strong> Leave out entry codes, passwords and payment details. We use your information to arrange your service. When you select “Send request,” Web3Forms emails your details to the laundromat. The text option opens your messaging app with a draft you can review.</span>
+        <span class="es"><strong>Proteja su privacidad.</strong> No incluya códigos de acceso, contraseñas ni datos de pago. Usamos sus datos para coordinar el servicio. Al pulsar «Enviar solicitud», Web3Forms envía sus datos por correo a la lavandería. La opción de mensaje de texto abre un borrador que puede revisar.</span>
+      </p>
+      <p class="notice full" id="linkWarning" role="alert" hidden>
+        <span class="en">Please remove web links from your request or call us for help.</span>
+        <span class="es">Quite los enlaces de su solicitud o llámenos si necesita ayuda.</span>
+      </p>
       <div class="full actions">
         <button type="submit" class="btn alt" id="sendBtn"><span class="idle"><span class="en">Send request</span><span class="es">Enviar solicitud</span></span><span class="busy" hidden><span class="en">Sending…</span><span class="es">Enviando…</span></span></button>
         <button type="button" class="btn outline" id="smsBtn"><span class="en">Send as text instead</span><span class="es">Enviar por mensaje de texto</span></button>
@@ -524,6 +532,7 @@ var SHOP_SMS = '+17202513814';
 
   function setBusy(b){
     sendBtn.disabled=b;
+    $('smsBtn').disabled=b;
     sendBtn.querySelector('.idle').hidden=b;
     sendBtn.querySelector('.busy').hidden=!b;
   }
@@ -532,19 +541,35 @@ var SHOP_SMS = '+17202513814';
     form.reset();syncAddr();form.hidden=true;
     okBox.hidden=false;okBox.focus();okBox.scrollIntoView({block:'center'});
   }
-  function fail(reason){
-    if(window.console)console.error('[Schedule form] Web3Forms did not accept the request:',reason||'(no details)');
+  function fail(){
     setBusy(false);okBox.hidden=true;
     errBox.hidden=false;errBox.focus();errBox.scrollIntoView({block:'center'});
+  }
+
+  // Limit link spam in the UI. Web3Forms still handles server-side filtering.
+  function allowRequest(){
+    if(sendBtn.disabled)return false;
+    if(form.elements.botcheck.checked){fail();return false;}
+    var fields=['f-name','f-phone','f-amount','f-notes'];
+    if(isPickup())fields.push('f-addr');
+    $('linkWarning').hidden=true;
+    for(var i=0;i<fields.length;i++){
+      var field=$(fields[i]);
+      if(/(?:https?:\/\/|www\.)/i.test(field.value)){
+        $('linkWarning').hidden=false;
+        field.focus();
+        return false;
+      }
+    }
+    return true;
   }
 
   form.addEventListener('submit',function(e){
     e.preventDefault();
     errBox.hidden=true;
-    if(!validate())return;
-    if(form.elements.botcheck.checked){done();return}
+    if(!allowRequest()||!validate())return;
     if(!WEB3FORMS_ACCESS_KEY||WEB3FORMS_ACCESS_KEY==='YOUR_WEB3FORMS_KEY'){
-      fail('Access key is not set (WEB3FORMS_ACCESS_KEY near the top of the script).');return;
+      fail();return;
     }
     var v=values('en');
     var payload={
@@ -574,14 +599,13 @@ var SHOP_SMS = '+17202513814';
       return r.text().then(function(t){
         var d=null;try{d=JSON.parse(t)}catch(_){}
         if(r.ok&&d&&d.success){done();return}
-        fail('HTTP '+r.status+' - '+((d&&d.message)||t.slice(0,300)||'(empty response)'));
+        fail();
       });
-    }).catch(function(err){
-      fail('Network/CORS error before Web3Forms replied: '+(err&&err.message?err.message:err));
-    });
+    }).catch(fail);
   });
 
   $('smsBtn').addEventListener('click',function(){
+    if(!allowRequest())return;
     var l=lang(),v=values(l),L=l==='es'
       ?{hi:'Hola, quiero agendar con The Royal Laundromat.',name:'Nombre',phone:'Teléfono',service:'Servicio',address:'Dirección',date:'Fecha',time:'Horario',amount:'Cargas/libras',notes:'Notas'}
       :{hi:"Hi, I'd like to schedule with The Royal Laundromat.",name:'Name',phone:'Phone',service:'Service',address:'Address',date:'Date',time:'Time',amount:'Loads/lbs',notes:'Notes'};
